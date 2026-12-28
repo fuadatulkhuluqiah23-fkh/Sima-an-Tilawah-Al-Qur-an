@@ -12,6 +12,7 @@
 .b{min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;color:#fff;background:#047857}
 .b:disabled,.f:disabled{opacity:.55}
 .c{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px}
+.rekam{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;padding:10px;box-shadow:0 4px 12px rgba(15,23,42,.12)}
 .hidden{display:none!important}
 </style>
 </head>
@@ -26,6 +27,19 @@
   <label>Nama siswa<input id="nama" class="f" maxlength="60" autocomplete="name"></label>
   <label>Kelas<input id="kelas" class="f" disabled></label>
   <label>Rombel<select id="rombel" class="f"></select></label>
+ </div>
+ <div class="c rekam text-center space-y-2">
+  <p id="status" class="text-sm" aria-live="polite">Isi data diri, lalu tekan Mulai rekam.</p>
+  <p id="timer" class="text-2xl font-bold tabular-nums">00:00</p>
+  <audio id="audio" controls class="w-full hidden"></audio>
+  <div class="flex flex-wrap justify-center gap-2">
+   <button id="mulai" class="b">Mulai rekam</button>
+   <button id="jeda" class="b hidden" style="background:#d97706">Jeda</button>
+   <button id="selesai" class="b hidden" style="background:#dc2626">Selesai</button>
+   <button id="kirim" class="b hidden">Kirim ke guru</button>
+   <button id="ulang" class="b hidden" style="background:#475569">Rekam ulang</button>
+   <button id="unduh" class="b hidden" style="background:#475569">Unduh rekaman</button>
+  </div>
  </div>
  <div class="c space-y-3"><article class="rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-4 space-y-3">
           <div class="flex items-center justify-between">
@@ -62,19 +76,6 @@
             </p>
           </div>
         </article></div>
- <div class="c text-center space-y-3">
-  <p id="status" class="text-sm" aria-live="polite">Isi data diri, lalu tekan Mulai rekam.</p>
-  <p id="timer" class="text-4xl font-bold tabular-nums">00:00</p>
-  <audio id="audio" controls class="w-full hidden"></audio>
-  <div class="flex flex-wrap justify-center gap-2">
-   <button id="mulai" class="b">Mulai rekam</button>
-   <button id="jeda" class="b hidden" style="background:#d97706">Jeda</button>
-   <button id="selesai" class="b hidden" style="background:#dc2626">Selesai</button>
-   <button id="kirim" class="b hidden">Kirim ke guru</button>
-   <button id="ulang" class="b hidden" style="background:#475569">Rekam ulang</button>
-   <button id="unduh" class="b hidden" style="background:#475569">Unduh rekaman</button>
-  </div>
- </div>
 </div>
 <div id="guru" class="hidden space-y-3">
  <div class="c flex flex-wrap gap-2">
