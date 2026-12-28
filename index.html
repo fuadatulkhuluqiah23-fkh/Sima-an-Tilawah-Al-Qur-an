@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setoran Tilawah 450 Siswa — Al-Anbiya: 30 &amp; Al-A'raf: 54</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            quran: ['Amiri Quran', 'Traditional Arabic', 'serif'],
+          },
+          colors: {
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f4f7f5;
+      color: #0f172a;
+    }
+    .arabic-text {
+      font-family: 'Amiri Quran', 'Traditional Arabic', serif;
+      direction: rtl;
+      text-align: right;
+      line-height: 2.35;
+      word-spacing: 2px;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.92); opacity: 0.7; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .rec-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #dc2626;
+      animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-emerald-900 text-white shadow-sm sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-emerald-700/80 border border-emerald-500/40 flex items-center justify-center shrink-0">
+          <i data-lucide="mic" class="w-5 h-5 text-amber-300"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold leading-tight truncate">Setoran Tilawah 450 Siswa</h1>
+          <p class="text-[11px] sm:text-xs text-emerald-200 truncate">QS. Al-Anbiya: 30 &amp; Al-A'raf: 54</p>
+        </div>
+      </div>
+      <div id="headerCounter" class="text-xs font-semibold bg-emerald-800 border border-emerald-600/50 px-3 py-1.5 rounded-full whitespace-nowrap tabular-nums">
+        0 / 450 Terkumpul
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-5xl mx-auto px-4 flex gap-1 border-t border-emerald-800/80 overflow-x-auto">
+      <button type="button" data-tab="record" class="tab-btn flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-amber-400 text-white whitespace-nowrap transition">
+        <i data-lucide="mic-vocal" class="w-4 h-4"></i>
+        <span>Rekam Siswa</span>
+      </button>
+      <button type="button" data-tab="dashboard" class="tab-btn flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-emerald-200 hover:text-white whitespace-nowrap transition">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        <span>Dashboard Guru (450)</span>
+      </button>
+      <button type="button" data-tab="online" class="tab-btn flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-emerald-200 hover:text-white whitespace-nowrap transition">
+        <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+        <span>Koneksi HP (Online)</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-5">
+    <!-- TAB 1: REKAM SISWA -->
+    <section id="tab-record" class="space-y-5">
+      <!-- Identitas Siswa -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="user-round" class="w-4 h-4 text-emerald-700"></i>
+            Identitas Siswa
+          </h2>
+          <span id="onlineStatusBadge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+            Mode Penyimpanan Lokal
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-2">
+            <label for="studentNumberInput" class="block text-xs font-medium text-slate-600 mb-1">No. (1–450)</label>
+            <input id="studentNumberInput" type="number" min="1" max="450" value="1" class="w-full h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 tabular-nums">
+          </div>
+          <div class="sm:col-span-3">
+            <label for="studentSelect" class="block text-xs font-medium text-slate-600 mb-1">Pilih Daftar Siswa</label>
+            <select id="studentSelect" class="w-full h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600"></select>
+          </div>
+          <div class="sm:col-span-4">
+            <label for="studentNameInput" class="block text-xs font-medium text-slate-600 mb-1">Nama Lengkap Siswa</label>
+            <input id="studentNameInput" type="text" placeholder="Contoh: Muhammad Rizky Pratama" class="w-full h-11 rounded-xl border border-slate-300 px-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+          </div>
+          <div class="sm:col-span-3">
+            <label for="studentClassInput" class="block text-xs font-medium text-slate-600 mb-1">Kelas</label>
+            <select id="studentClassInput" class="w-full h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+              <option value="">-- Pilih Kelas --</option>
+              <optgroup label="Kelas 7">
+                <option value="7A">7A</option>
+                <option value="7B">7B</option>
+                <option value="7C">7C</option>
+                <option value="7D">7D</option>
+                <option value="7E">7E</option>
+                <option value="7F">7F</option>
+                <option value="7G">7G</option>
+                <option value="7H">7H</option>
+                <option value="7I">7I</option>
+                <option value="7J">7J</option>
+                <option value="7K">7K</option>
+                <option value="7L">7L</option>
+              </optgroup>
+              <optgroup label="Kelas 8">
+                <option value="8A">8A</option>
+                <option value="8B">8B</option>
+                <option value="8C">8C</option>
+                <option value="8D">8D</option>
+                <option value="8E">8E</option>
+                <option value="8F">8F</option>
+                <option value="8G">8G</option>
+                <option value="8H">8H</option>
+                <option value="8I">8I</option>
+                <option value="8J">8J</option>
+                <option value="8K">8K</option>
+                <option value="8L">8L</option>
+              </optgroup>
+              <optgroup label="Kelas 9">
+                <option value="9A">9A</option>
+                <option value="9B">9B</option>
+                <option value="9C">9C</option>
+                <option value="9D">9D</option>
+                <option value="9E">9E</option>
+                <option value="9F">9F</option>
+                <option value="9G">9G</option>
+                <option value="9H">9H</option>
+                <option value="9I">9I</option>
+                <option value="9J">9J</option>
+                <option value="9K">9K</option>
+                <option value="9L">9L</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <p id="selectedStudentStatus" class="mt-2.5 text-xs text-slate-500"></p>
+      </div>
+
+      <!-- Teks Bacaan Al-Qur'an -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="book-open" class="w-4 h-4 text-emerald-700"></i>
+            Teks Bacaan Al-Qur'an
+          </h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="toggleLatinBtn" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+              Sembunyikan Latin &amp; Arti
+            </button>
+            <div class="flex items-center rounded-lg border border-slate-200 overflow-hidden">
+              <button type="button" id="fontDecBtn" title="Perkecil huruf Arab" class="px-2.5 py-1.5 text-xs font-bold bg-slate-50 hover:bg-slate-100 text-slate-700 border-r border-slate-200">A−</button>
+              <button type="button" id="fontIncBtn" title="Perbesar huruf Arab" class="px-2.5 py-1.5 text-xs font-bold bg-slate-50 hover:bg-slate-100 text-slate-700">A+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Al-Anbiya 30 -->
+        <article class="rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-900 bg-emerald-100 px-2.5 py-1 rounded-full">
+              1. QS. Al-Anbiya (21) : Ayat 30
+            </span>
+          </div>
+          <p class="arabic-text text-slate-900" data-arabic-block style="font-size: 28px;">
+            أَوَلَمْ يَرَ ٱلَّذِينَ كَفَرُوٓا۟ أَنَّ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ كَانَتَا رَتْقًا فَفَتَقْنَٰهُمَا ۖ وَجَعَلْنَا مِنَ ٱلْمَآءِ كُلَّ شَىْءٍ حَىٍّ ۖ أَفَلَا يُؤْمِنُونَ ۝٣٠
+          </p>
+          <div class="latin-arti space-y-1.5 pt-2 border-t border-emerald-200/60">
+            <p class="text-xs sm:text-sm italic text-emerald-900/90 leading-relaxed">
+              A wa lam yarallażīna kafarū annas-samāwāti wal-arḍa kānatā ratqan fa fataqnāhumā, wa ja'alnā minal-mā`i kulla syai`in ḥayy, a fa lā yu`minụn.
+            </p>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              “Dan apakah orang-orang yang kafir tidak mengetahui bahwasanya langit dan bumi itu keduanya dahulu adalah suatu yang padu, kemudian Kami pisahkan antara keduanya. Dan dari air Kami jadikan segala sesuatu yang hidup. Maka mengapakah mereka tiada juga beriman?”
+            </p>
+          </div>
+        </article>
+
+        <!-- Al-A'raf 54 -->
+        <article class="rounded-xl border border-amber-200/80 bg-amber-50/40 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 bg-amber-100 px-2.5 py-1 rounded-full">
+              2. QS. Al-A'raf (7) : Ayat 54
+            </span>
+          </div>
+          <p class="arabic-text text-slate-900" data-arabic-block style="font-size: 28px;">
+            إِنَّ رَبَّكُمُ ٱللَّهُ ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ فِى سِتَّةِ أَيَّامٍ ثُمَّ ٱسْتَوَىٰ عَلَى ٱلْعَرْشِ يُغْشِى ٱلَّيْلَ ٱلنَّهَارَ يَطْلُبُهُۥ حَثِيثًا وَٱلشَّمْسَ وَٱلْقَمَرَ وَٱلنُّجُومَ مُسَخَّرَٰتٍۭ بِأَمْرِهِۦٓ ۗ أَلَا لَهُ ٱلْخَلْقُ وَٱلْأَمْرُ ۗ تَبَارَكَ ٱللَّهُ رَبُّ ٱلْعَٰلَمِينَ ۝٥٤
+          </p>
+          <div class="latin-arti space-y-1.5 pt-2 border-t border-amber-200/60">
+            <p class="text-xs sm:text-sm italic text-amber-900/90 leading-relaxed">
+              Inna rabbakumullāhullażī khalaqas-samāwāti wal-arḍa fī sittati ayyāmin ṡummastawā 'alal-'arsy, yugsyil-lailan-nahāra yaṭlubuhụ ḥaṡīṡaw wasy-syamsa wal-qamara wan-nujụma musakhkharātim bi`amrihī alā lahul-khalqu wal-amr, tabārakallāhu rabbul-'ālamīn.
+            </p>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              “Sesungguhnya Tuhan kamu ialah Allah yang telah menciptakan langit dan bumi dalam enam masa, lalu Dia bersemayam di atas 'Arsy. Dia menutupkan malam kepada siang yang mengikutinya dengan cepat, dan (diciptakan-Nya pula) matahari, bulan dan bintang-bintang (masing-masing) tunduk kepada perintah-Nya. Ingatlah, menciptakan dan memerintah hanyalah hak Allah. Maha Suci Allah, Tuhan semesta alam.”
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Panel Perekam Audio -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="audio-waveform" class="w-4 h-4 text-emerald-700"></i>
+              Perekam Suara Asli (WAV 16-bit Lossless)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Rekaman langsung tanpa kompresi agar jernih, utuh, tidak terputus-putus, dan menjaga warna suara asli siswa.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="sampleRateSelect" aria-label="Kualitas rekaman WAV" class="h-9 rounded-xl border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="24000" selected>24 kHz — Jernih &amp; Hemat Kuota</option>
+              <option value="48000">48 kHz — Kualitas Studio</option>
+            </select>
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+              <button type="button" id="modeRawBtn" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white text-emerald-800 shadow-sm transition">
+                Suara Asli (Murni)
+              </button>
+              <button type="button" id="modeCleanBtn" class="px-2.5 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition">
+                Redam Bising
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visualizer & Timer -->
+        <div class="rounded-xl bg-slate-900 text-white p-4 space-y-3">
+          <div class="flex items-center justify-between text-xs text-slate-300">
+            <span id="recStateLabel" class="inline-flex items-center gap-1.5 font-medium">
+              <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+              Siap merekam
+            </span>
+            <span id="recMetaLabel" class="tabular-nums text-slate-400">24 kHz · Mono PCM · 0 KB</span>
+          </div>
+          <canvas id="levelCanvas" class="w-full h-16 rounded-lg bg-slate-800/80 block"></canvas>
+          <div class="text-center">
+            <div id="timerDisplay" class="text-3xl sm:text-4xl font-bold tracking-wider tabular-nums">00:00</div>
+          </div>
+        </div>
+
+        <!-- Tombol Kontrol Rekaman -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button type="button" id="startRecBtn" class="relative inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-sm transition active:scale-[0.98]">
+            <i data-lucide="mic" class="w-4 h-4"></i>
+            <span>Mulai Rekam</span>
+          </button>
+
+          <button type="button" id="pauseRecBtn" class="hidden inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm shadow-sm transition active:scale-[0.98]">
+            <i data-lucide="pause" class="w-4 h-4"></i>
+            <span id="pauseBtnText">Jeda</span>
+          </button>
+
+          <button type="button" id="stopRecBtn" class="hidden relative rec-pulse inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-sm transition active:scale-[0.98]">
+            <span class="relative z-10 inline-flex items-center gap-2">
+              <i data-lucide="square" class="w-4 h-4 fill-white"></i>
+              Selesai &amp; Proses
+            </span>
+          </button>
+        </div>
+
+        <!-- Tips singkat kualitas -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+          <div class="flex items-start gap-2">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5"></i>
+            <span>Pegang HP 15–20 cm dari mulut, jangan menutup lubang mikrofon.</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <i data-lucide="volume-x" class="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5"></i>
+            <span>Gunakan <strong>24 kHz</strong> agar unggahan 450 siswa cepat dan tetap jernih alami.</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5"></i>
+            <span>Jangan tutup layar HP selama merekam supaya audio tidak terputus.</span>
+          </div>
+        </div>
+
+        <!-- Hasil Pratinjau & Simpan -->
+        <div id="previewPanel" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-sm font-semibold text-emerald-900 flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700"></i>
+              Rekaman Siap Didengar &amp; Disimpan
+            </div>
+            <span id="previewMeta" class="text-xs text-emerald-800 tabular-nums"></span>
+          </div>
+          <audio id="previewAudio" controls class="w-full h-10"></audio>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="saveLocalBtn" class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              Simpan ke Daftar Kelas
+            </button>
+            <button type="button" id="downloadWavBtn" class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm font-semibold transition">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Unduh File .WAV
+            </button>
+            <button type="button" id="sendOnlineBtn" class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Kirim ke Guru (Online)
+            </button>
+            <button type="button" id="discardRecBtn" class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-medium transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              Rekam Ulang
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DASHBOARD GURU (450 SISWA) -->
+    <section id="tab-dashboard" class="hidden space-y-5">
+      <!-- Ringkasan Statistik -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <p class="text-xs text-slate-500 font-medium">Total Target</p>
+          <p class="text-2xl font-bold text-slate-900 mt-1 tabular-nums">450</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-emerald-200 p-4">
+          <p class="text-xs text-emerald-700 font-medium">Sudah Setor</p>
+          <p id="statDone" class="text-2xl font-bold text-emerald-800 mt-1 tabular-nums">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-amber-200 p-4">
+          <p class="text-xs text-amber-700 font-medium">Belum Setor</p>
+          <p id="statPending" class="text-2xl font-bold text-amber-700 mt-1 tabular-nums">450</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <p class="text-xs text-slate-500 font-medium">Total Durasi</p>
+          <p id="statDuration" class="text-2xl font-bold text-slate-900 mt-1 tabular-nums">00:00</p>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Aksi Guru -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span class="text-slate-700">Progres Pengumpulan Setoran</span>
+            <span id="progressText" class="text-emerald-800 tabular-nums">0% (0/450)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="cursor-pointer inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">
+            <i data-lucide="folder-input" class="w-4 h-4"></i>
+            <span>Impor File Audio Siswa</span>
+            <input id="importAudioInput" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm" multiple class="hidden">
+          </label>
+          <button type="button" id="openBulkNamesBtn" class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold transition">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            Isi 450 Nama Sekaligus
+          </button>
+          <button type="button" id="exportCsvBtn" class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold transition">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            Ekspor Rekap CSV
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="searchInput" type="text" placeholder="Cari nama, nomor (001–450), atau kelas..." class="w-full h-10 pl-9 pr-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+          </div>
+          <select id="classFilterSelect" aria-label="Filter kelas" class="h-10 rounded-xl border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <option value="all">Semua Kelas</option>
+          </select>
+          <div class="flex gap-1 bg-slate-100 p-1 rounded-xl shrink-0">
+            <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-800 shadow-sm">Semua</button>
+            <button type="button" data-filter="done" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900">Sudah</button>
+            <button type="button" data-filter="pending" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900">Belum</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination Atas -->
+      <div id="paginationBar" class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs">
+        <span id="paginationInfo" class="text-slate-600 tabular-nums">Menampilkan 1–30 dari 450 siswa</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="prevPageBtn" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed">← Sebelumnya</button>
+          <span id="pageNumberLabel" class="px-2 font-semibold text-emerald-800 tabular-nums">Hal 1 / 15</span>
+          <button type="button" id="nextPageBtn" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed">Berikutnya →</button>
+        </div>
+      </div>
+
+      <!-- Daftar Siswa (per 30 halaman) -->
+      <div id="studentList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- TAB 3: KONEKSI HP (ONLINE) -->
+    <section id="tab-online" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+            <i data-lucide="info" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <h2 class="text-base font-bold text-slate-900">Cara Mengumpulkan Rekaman dari 450 HP Secara Online</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Untuk skala <strong>450 siswa</strong>, sangat disarankan menggunakan mode <strong>Koneksi Google Drive + Apps Script</strong> gratis di bawah ini dan memilih kualitas <strong>24 kHz</strong> (±2,7 MB/menit) agar seluruh rekaman aman tersimpan di Google Drive (total ±1,2 GB untuk 450 siswa × 1 menit, jauh di bawah kuota gratis 15 GB) serta tidak membebani memori HP.
+            </p>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-4 space-y-3">
+          <label for="gasUrlInput" class="block text-sm font-semibold text-slate-800">URL Web App Google Apps Script</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 h-11 rounded-xl border border-slate-300 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+            <button type="button" id="saveGasUrlBtn" class="h-11 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition shrink-0">
+              Simpan URL
+            </button>
+          </div>
+          <p class="text-xs text-slate-500">
+            Alternatif tanpa online: siswa mengunduh file <strong>.WAV</strong> (berawalan <code>001_</code> sampai <code>450_</code>) lalu guru mengimpornya sekaligus di tab Dashboard — sistem otomatis mencocokkan nomor urut 3 digit.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900">Skrip Google Apps Script Siap Pasang (<code>Code.gs</code>)</h3>
+          <button type="button" id="copyGasCodeBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            Salin Kode
+          </button>
+        </div>
+        <ol class="text-xs sm:text-sm text-slate-700 space-y-1 list-decimal list-inside">
+          <li>Buat folder baru di Google Drive Anda, lalu salin ID folder dari alamat URL browser.</li>
+          <li>Buka <strong>script.google.com</strong> → Proyek baru → tempel kode di bawah, ganti <code>GANTI_DENGAN_ID_FOLDER_DRIVE</code>.</li>
+          <li>Klik <strong>Terapkan (Deploy) → Deployment baru → Aplikasi Web</strong>. Akses: <strong>Siapa saja</strong>.</li>
+          <li>Salin URL Web App yang muncul (berakhiran <code>/exec</code>), lalu tempel di kolom atas.</li>
+        </ol>
+        <pre id="gasCodeBlock" class="bg-slate-900 text-emerald-100 rounded-xl p-4 text-[11px] sm:text-xs overflow-x-auto leading-relaxed">function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var rootFolder = DriveApp.getFolderById('GANTI_DENGAN_ID_FOLDER_DRIVE');
+    // Otomatis rapikan ke subfolder per kelas bila siswa mengisi kolom kelas
+    var className = (data.className || 'Tanpa_Kelas').toString().trim().replace(/[^\w\s-]/g, '');
+    var subFolders = rootFolder.getFoldersByName(className);
+    var targetFolder = subFolders.hasNext() ? subFolders.next() : rootFolder.createFolder(className);
+    var bytes = Utilities.base64Decode(data.audioBase64);
+    var blob = Utilities.newBlob(bytes, data.mimeType || 'audio/wav', data.filename);
+    var file = targetFolder.createFile(blob);
+    file.setDescription('Siswa #' + data.studentId + ' - ' + data.studentName + ' (' + className + ') | Durasi: ' + data.durationSec + ' dtk');
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true, fileName: file.getName(), fileUrl: file.getUrl() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Pencipta & Lisensi -->
+  <footer id="appFooter" class="mt-8 border-t border-slate-200 bg-white/80">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-[11px] sm:text-xs text-slate-600">
+      <p>
+        <span class="font-semibold text-slate-800">&copy; 2026 [Nama Pencipta]</span>
+        &middot; Pencipta Aplikasi Setoran Tilawah 450 Siswa (Kelas 7&ndash;9, Rombel A&ndash;L).
+      </p>
+      <p class="text-slate-500">
+        Lisensi: Hak cipta dilindungi &mdash; penggunaan khusus pembelajaran tanpa izin komersial.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal Daftar 450 Nama Massal -->
+  <div id="bulkNamesModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Isi Daftar 450 Nama Siswa</h3>
+        <button type="button" id="closeBulkNamesBtn" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600">Tempel daftar nama siswa (satu nama per baris, maksimal 450 baris). Baris 1 menjadi No. 001, dst.</p>
+      <textarea id="bulkNamesTextarea" rows="10" placeholder="Ahmad Fauzi&#10;Siti Aisyah&#10;Budi Santoso&#10;..." class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="cancelBulkNamesBtn" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Batal</button>
+        <button type="button" id="applyBulkNamesBtn" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-xs font-semibold text-white">Terapkan Nama</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 space-y-4">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Konfirmasi</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600"></p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="confirmCancelBtn" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Batal</button>
+        <button type="button" id="confirmOkBtn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-xs font-semibold text-white">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-xs w-full pointer-events-none"></div>
+
+  <script>
+    (function () {
+      const TOTAL_STUDENTS = 450;
+      const PAGE_SIZE = 30;
+      const DB_NAME = 'TilawahSetoranDB';
+      const DB_VERSION = 1;
+
+      const state = {
+        db: null,
+        activeTab: 'record',
+        selectedStudentId: 1,
+        filter: 'all',
+        classFilter: 'all',
+        search: '',
+        page: 1,
+        noiseMode: 'raw', // 'raw' | 'clean'
+        targetSampleRate: 24000, // 24000 | 48000
+        arabicFontSize: 28,
+        showLatin: true,
+        gasEndpointUrl: '',
+        students: [],
+        recordings: {}, // studentId -> { studentId, blob, mimeType, filename, durationSec, sizeBytes, recordedAt, source, url }
+        pendingRec: null, // { blob, filename, durationSec, sizeBytes, mimeType, url }
+        confirmCallback: null,
+        audio: {
+          ctx: null,
+          stream: null,
+          source: null,
+          processor: null,
+          analyser: null,
+          chunks: [],
+          sampleRate: 48000,
+          isRecording: false,
+          isPaused: false,
+          startedAt: 0,
+          pausedAccum: 0,
+          pauseStart: 0,
+          timerId: null,
+          rafId: null,
+          totalSamples: 0
+        }
+      };
+
+      // Init 450 default students
+      for (let i = 1; i <= TOTAL_STUDENTS; i++) {
+        state.students.push({
+          id: i,
+          name: '',
+          className: '',
+          score: '',
+          note: '',
+          updatedAt: null
+        });
+      }
+
+      // Utility functions
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function padId(n) {
+        return String(n).padStart(3, '0');
+      }
+
+      function formatDuration(sec) {
+        const s = Math.max(0, Math.round(sec || 0));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        if (h > 0) return `${h}:${pad2(m)}:${pad2(r)}`;
+        return `${pad2(m)}:${pad2(r)}`;
+      }
+
+      function formatSize(bytes) {
+        if (!bytes) return '0 KB';
+        if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+      }
+
+      function sanitizeName(str) {
+        return (str || 'Siswa')
+          .trim()
+          .replace(/[^a-zA-Z0-9\s_-]/g, '')
+          .replace(/\s+/g, '_')
+          .slice(0, 32) || 'Siswa';
+      }
+
+      function makeFilename(id, name, ext = 'wav') {
+        return `${padId(id)}_${sanitizeName(name)}_AlAnbiya30_AlAraf54.${ext}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        const color = type === 'error'
+          ? 'bg-red-700 text-white'
+          : type === 'success'
+            ? 'bg-emerald-800 text-white'
+            : 'bg-slate-900 text-white';
+        el.className = `${color} pointer-events-auto rounded-xl shadow-lg px-4 py-3 text-xs sm:text-sm font-medium transition opacity-0 translate-y-2`;
+        el.textContent = msg;
+        container.appendChild(el);
+        requestAnimationFrame(() => {
+          el.classList.remove('opacity-0', 'translate-y-2');
+        });
+        setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => el.remove(), 250);
+        }, 3200);
+      }
+
+      function openConfirm(title, message, onOk) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        state.confirmCallback = onOk;
+        document.getElementById('confirmModal').classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        document.getElementById('confirmModal').classList.add('hidden');
+        state.confirmCallback = null;
+      }
+
+      // Safe localStorage helpers
+      function safeGetLS(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSetLS(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      // IndexedDB setup
+      function openDB() {
+        return new Promise((resolve) => {
+          if (!window.indexedDB) {
+            resolve(null);
+            return;
+          }
+          try {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('students')) {
+                db.createObjectStore('students', { keyPath: 'id' });
+              }
+              if (!db.objectStoreNames.contains('recordings')) {
+                db.createObjectStore('recordings', { keyPath: 'studentId' });
+              }
+              if (!db.objectStoreNames.contains('settings')) {
+                db.createObjectStore('settings', { keyPath: 'key' });
+              }
+            };
+            req.onsuccess = (e) => resolve(e.target.result);
+            req.onerror = () => resolve(null);
+          } catch (err) {
+            resolve(null);
+          }
+        });
+      }
+
+      function idbPut(storeName, value) {
+        if (!state.db) return Promise.resolve();
+        return new Promise((resolve) => {
+          try {
+            const tx = state.db.transaction(storeName, 'readwrite');
+            tx.objectStore(storeName).put(value);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) {
+            resolve();
+          }
+        });
+      }
+
+      function idbPutMany(storeName, values) {
+        if (!state.db || !values.length) return Promise.resolve();
+        return new Promise((resolve) => {
+          try {
+            const tx = state.db.transaction(storeName, 'readwrite');
+            const store = tx.objectStore(storeName);
+            for (const v of values) store.put(v);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) {
+            resolve();
+          }
+        });
+      }
+
+      function idbDelete(storeName, key) {
+        if (!state.db) return Promise.resolve();
+        return new Promise((resolve) => {
+          try {
+            const tx = state.db.transaction(storeName, 'readwrite');
+            tx.objectStore(storeName).delete(key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) {
+            resolve();
+          }
+        });
+      }
+
+      function idbGetAll(storeName) {
+        if (!state.db) return Promise.resolve([]);
+        return new Promise((resolve) => {
+          try {
+            const tx = state.db.transaction(storeName, 'readonly');
+            const req = tx.objectStore(storeName).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => resolve([]);
+          } catch (e) {
+            resolve([]);
+          }
+        });
+      }
+
+      // Clean downsampling for 24 kHz voice-optimized mode
+      function mergeChunks(chunks, totalSamples) {
+        const merged = new Float32Array(totalSamples);
+        let offset = 0;
+        for (let i = 0; i < chunks.length; i++) {
+          merged.set(chunks[i], offset);
+          offset += chunks[i].length;
+        }
+        return merged;
+      }
+
+      function downsampleBuffer(buffer, inRate, outRate) {
+        if (!outRate || outRate >= inRate) return { data: buffer, sampleRate: inRate };
+        const ratio = inRate / outRate;
+        const newLen = Math.round(buffer.length / ratio);
+        const result = new Float32Array(newLen);
+        for (let i = 0; i < newLen; i++) {
+          const start = Math.floor(i * ratio);
+          const end = Math.min(buffer.length, Math.floor((i + 1) * ratio));
+          let sum = 0;
+          let count = 0;
+          for (let j = start; j < end; j++) {
+            sum += buffer[j];
+            count++;
+          }
+          result[i] = count > 0 ? sum / count : 0;
+        }
+        return { data: result, sampleRate: outRate };
+      }
+
+      // WAV PCM 16-bit encoder (lossless, crisp, uninterrupted)
+      function encodeWAV(samples, sampleRate) {
+        const buffer = new ArrayBuffer(44 + samples.length * 2);
+        const view = new DataView(buffer);
+
+        function writeString(offset, str) {
+          for (let i = 0; i < str.length; i++) {
+            view.setUint8(offset + i, str.charCodeAt(i));
+          }
+        }
+
+        writeString(0, 'RIFF');
+        view.setUint32(4, 36 + samples.length * 2, true);
+        writeString(8, 'WAVE');
+        writeString(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true); // PCM
+        view.setUint16(22, 1, true); // Mono
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true); // ByteRate
+        view.setUint16(32, 2, true); // BlockAlign
+        view.setUint16(34, 16, true); // BitsPerSample
+        writeString(36, 'data');
+        view.setUint32(40, samples.length * 2, true);
+
+        let offset = 44;
+        for (let i = 0; i < samples.length; i++, offset += 2) {
+          const s = Math.max(-1, Math.min(1, samples[i]));
+          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        }
+        return new Blob([view], { type: 'audio/wav' });
+      }
+
+      // Visualizer canvas
+      function resizeCanvas() {
+        const canvas = document.getElementById('levelCanvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          canvas.width = Math.round(rect.width * (window.devicePixelRatio || 1));
+          canvas.height = Math.round(rect.height * (window.devicePixelRatio || 1));
+        }
+      }
+
+      function drawIdleWave() {
+        const canvas = document.getElementById('levelCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        const bars = 40;
+        const barW = Math.max(2, w / (bars * 1.6));
+        const gap = (w - bars * barW) / (bars + 1);
+        ctx.fillStyle = '#334155';
+        for (let i = 0; i < bars; i++) {
+          const bh = Math.max(4, h * 0.12);
+          ctx.fillRect(gap + i * (barW + gap), (h - bh) / 2, barW, bh);
+        }
+      }
+
+      function drawLiveWave() {
+        if (!state.audio.isRecording) {
+          drawIdleWave();
+          return;
+        }
+        const canvas = document.getElementById('levelCanvas');
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const bars = 40;
+        const barW = Math.max(2, w / (bars * 1.6));
+        const gap = (w - bars * barW) / (bars + 1);
+
+        if (state.audio.analyser && !state.audio.isPaused) {
+          const data = new Uint8Array(state.audio.analyser.frequencyBinCount);
+          state.audio.analyser.getByteFrequencyData(data);
+          for (let i = 0; i < bars; i++) {
+            const idx = Math.floor((i / bars) * (data.length * 0.7));
+            const val = data[idx] / 255;
+            const bh = Math.max(4, val * h * 0.88);
+            ctx.fillStyle = val > 0.82 ? '#f59e0b' : '#10b981';
+            ctx.fillRect(gap + i * (barW + gap), (h - bh) / 2, barW, bh);
+          }
+        } else {
+          ctx.fillStyle = '#64748b';
+          for (let i = 0; i < bars; i++) {
+            const bh = Math.max(4, h * 0.1);
+            ctx.fillRect(gap + i * (barW + gap), (h - bh) / 2, barW, bh);
+          }
+        }
+
+        state.audio.rafId = requestAnimationFrame(drawLiveWave);
+      }
+
+      function updateRecTimer() {
+        if (!state.audio.isRecording) return;
+        const elapsedMs = state.audio.isPaused
+          ? state.audio.pauseStart - state.audio.startedAt - state.audio.pausedAccum
+          : Date.now() - state.audio.startedAt - state.audio.pausedAccum;
+        const sec = Math.max(0, elapsedMs / 1000);
+        document.getElementById('timerDisplay').textContent = formatDuration(sec);
+        const outRate = Math.min(state.audio.sampleRate, state.targetSampleRate);
+        const estBytes = Math.round(sec * outRate * 2);
+        document.getElementById('recMetaLabel').textContent =
+          `${Math.round(outRate / 1000)} kHz · Mono PCM · ${formatSize(estBytes)}`;
+      }
+
+      async function startRecording() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('Browser tidak mendukung akses mikrofon. Gunakan Chrome/Safari versi terbaru.', 'error');
+          return;
+        }
+        try {
+          const isRaw = state.noiseMode === 'raw';
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: !isRaw,
+              noiseSuppression: !isRaw,
+              autoGainControl: !isRaw,
+              channelCount: 1,
+              sampleRate: state.targetSampleRate
+            }
+          });
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          if (ctx.state === 'suspended') await ctx.resume();
+
+          const source = ctx.createMediaStreamSource(stream);
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 256;
+          const processor = ctx.createScriptProcessor(4096, 1, 1);
+
+          state.audio.chunks = [];
+          state.audio.totalSamples = 0;
+          state.audio.sampleRate = ctx.sampleRate || 48000;
+          state.audio.ctx = ctx;
+          state.audio.stream = stream;
+          state.audio.source = source;
+          state.audio.analyser = analyser;
+          state.audio.processor = processor;
+          state.audio.isRecording = true;
+          state.audio.isPaused = false;
+          state.audio.startedAt = Date.now();
+          state.audio.pausedAccum = 0;
+          state.audio.pauseStart = 0;
+
+          processor.onaudioprocess = (e) => {
+            if (!state.audio.isRecording || state.audio.isPaused) return;
+            const input = e.inputBuffer.getChannelData(0);
+            const copy = new Float32Array(input.length);
+            copy.set(input);
+            state.audio.chunks.push(copy);
+            state.audio.totalSamples += copy.length;
+          };
+
+          source.connect(analyser);
+          analyser.connect(processor);
+          processor.connect(ctx.destination);
+
+          // Update UI
+          document.getElementById('previewPanel').classList.add('hidden');
+          document.getElementById('startRecBtn').classList.add('hidden');
+          document.getElementById('pauseRecBtn').classList.remove('hidden');
+          document.getElementById('stopRecBtn').classList.remove('hidden');
+          document.getElementById('pauseBtnText').textContent = 'Jeda';
+          document.getElementById('recStateLabel').innerHTML =
+            '<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> Sedang merekam...';
+
+          resizeCanvas();
+          if (state.audio.timerId) clearInterval(state.audio.timerId);
+          state.audio.timerId = setInterval(updateRecTimer, 200);
+          if (state.audio.rafId) cancelAnimationFrame(state.audio.rafId);
+          drawLiveWave();
+        } catch (err) {
+          showToast('Izin mikrofon ditolak atau tidak tersedia. Pastikan akses mikrofon diizinkan.', 'error');
+        }
+      }
+
+      function togglePauseRecording() {
+        if (!state.audio.isRecording) return;
+        if (!state.audio.isPaused) {
+          state.audio.isPaused = true;
+          state.audio.pauseStart = Date.now();
+          document.getElementById('pauseBtnText').textContent = 'Lanjutkan';
+          document.getElementById('recStateLabel').innerHTML =
+            '<span class="w-2 h-2 rounded-full bg-amber-400"></span> Rekaman dijeda';
+        } else {
+          state.audio.pausedAccum += Date.now() - state.audio.pauseStart;
+          state.audio.isPaused = false;
+          document.getElementById('pauseBtnText').textContent = 'Jeda';
+          document.getElementById('recStateLabel').innerHTML =
+            '<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> Sedang merekam...';
+        }
+      }
+
+      function stopRecording() {
+        if (!state.audio.isRecording) return;
+        state.audio.isRecording = false;
+        if (state.audio.timerId) clearInterval(state.audio.timerId);
+        if (state.audio.rafId) cancelAnimationFrame(state.audio.rafId);
+
+        const durationSec = state.audio.totalSamples / state.audio.sampleRate;
+        const merged = mergeChunks(state.audio.chunks, state.audio.totalSamples);
+        const processed = downsampleBuffer(merged, state.audio.sampleRate, state.targetSampleRate);
+        const blob = encodeWAV(processed.data, processed.sampleRate);
+        state.audio.chunks = [];
+
+        // Cleanup audio graph
+        try {
+          if (state.audio.processor) state.audio.processor.disconnect();
+          if (state.audio.analyser) state.audio.analyser.disconnect();
+          if (state.audio.source) state.audio.source.disconnect();
+          if (state.audio.stream) state.audio.stream.getTracks().forEach((t) => t.stop());
+          if (state.audio.ctx && state.audio.ctx.state !== 'closed') state.audio.ctx.close();
+        } catch (e) {}
+
+        // Release previous pending URL
+        if (state.pendingRec && state.pendingRec.url) {
+          URL.revokeObjectURL(state.pendingRec.url);
+        }
+
+        const student = getStudent(state.selectedStudentId);
+        const filename = makeFilename(student.id, student.name, 'wav');
+        const url = URL.createObjectURL(blob);
+
+        state.pendingRec = {
+          blob,
+          filename,
+          durationSec,
+          sizeBytes: blob.size,
+          mimeType: 'audio/wav',
+          sampleRate: processed.sampleRate,
+          url
+        };
+
+        document.getElementById('startRecBtn').classList.remove('hidden');
+        document.getElementById('pauseRecBtn').classList.add('hidden');
+        document.getElementById('stopRecBtn').classList.add('hidden');
+        document.getElementById('recStateLabel').innerHTML =
+          '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Rekaman selesai';
+        document.getElementById('timerDisplay').textContent = formatDuration(durationSec);
+        document.getElementById('recMetaLabel').textContent =
+          `${Math.round(processed.sampleRate / 1000)} kHz · Mono PCM · ${formatSize(blob.size)}`;
+
+        document.getElementById('previewAudio').src = url;
+        document.getElementById('previewMeta').textContent =
+          `${formatDuration(durationSec)} · ${formatSize(blob.size)} · WAV ${Math.round(processed.sampleRate / 1000)} kHz`;
+        document.getElementById('previewPanel').classList.remove('hidden');
+
+        drawIdleWave();
+        showToast('Rekaman selesai! Silakan dengarkan lalu simpan atau kirim.', 'success');
+      }
+
+      function getStudent(id) {
+        const idx = Math.max(1, Math.min(TOTAL_STUDENTS, Number(id) || 1)) - 1;
+        return state.students[idx] || state.students[0];
+      }
+
+      async function saveStudentMeta(student) {
+        student.updatedAt = new Date().toISOString();
+        await idbPut('students', { ...student });
+      }
+
+      async function savePendingToLocal() {
+        if (!state.pendingRec) return;
+        const student = getStudent(state.selectedStudentId);
+        const nameInput = document.getElementById('studentNameInput').value.trim();
+        const classInput = document.getElementById('studentClassInput').value.trim();
+        student.name = nameInput || student.name || `Siswa ${padId(student.id)}`;
+        student.className = classInput || student.className || '';
+        await saveStudentMeta(student);
+
+        // Revoke old URL if exists
+        if (state.recordings[student.id] && state.recordings[student.id].url) {
+          URL.revokeObjectURL(state.recordings[student.id].url);
+        }
+
+        const filename = makeFilename(student.id, student.name, 'wav');
+        const recObj = {
+          studentId: student.id,
+          blob: state.pendingRec.blob,
+          mimeType: state.pendingRec.mimeType,
+          filename,
+          durationSec: state.pendingRec.durationSec,
+          sizeBytes: state.pendingRec.sizeBytes,
+          recordedAt: new Date().toISOString(),
+          source: 'mic'
+        };
+
+        await idbPut('recordings', recObj);
+        state.recordings[student.id] = {
+          ...recObj,
+          url: URL.createObjectURL(recObj.blob)
+        };
+
+        renderAll();
+        showToast(`Rekaman No. ${padId(student.id)} (${student.name}) tersimpan di daftar kelas!`, 'success');
+      }
+
+      function downloadBlob(blob, filename) {
+        const a = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const res = String(reader.result || '');
+            const comma = res.indexOf(',');
+            resolve(comma >= 0 ? res.slice(comma + 1) : res);
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      async function sendPendingOnline() {
+        if (!state.pendingRec) return;
+        if (!state.gasEndpointUrl) {
+          showToast('URL Google Apps Script belum diisi. Buka tab Koneksi HP (Online).', 'error');
+          switchTab('online');
+          return;
+        }
+        const student = getStudent(state.selectedStudentId);
+        const name = document.getElementById('studentNameInput').value.trim() || student.name || `Siswa ${padId(student.id)}`;
+        const className = document.getElementById('studentClassInput').value.trim() || student.className || '';
+        student.name = name;
+        student.className = className;
+        await saveStudentMeta(student);
+
+        const btn = document.getElementById('sendOnlineBtn');
+        const prevText = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = 'Mengirim...';
+
+        try {
+          const audioBase64 = await blobToBase64(state.pendingRec.blob);
+          const payload = {
+            studentId: padId(student.id),
+            studentName: name,
+            className,
+            filename: makeFilename(student.id, name, 'wav'),
+            mimeType: 'audio/wav',
+            durationSec: Math.round(state.pendingRec.durationSec),
+            audioBase64
+          };
+
+          const resp = await fetch(state.gasEndpointUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const json = await resp.json().catch(() => ({ ok: true }));
+          if (json && json.ok === false) throw new Error(json.error || 'Gagal di server');
+
+          await savePendingToLocal();
+          showToast('Berhasil dikirim ke Google Drive Guru!', 'success');
+        } catch (err) {
+          showToast('Gagal mengirim online. Periksa koneksi & URL Web App, atau unduh file .WAV.', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = prevText;
+          if (window.lucide) lucide.createIcons();
+        }
+      }
+
+      // Detect duration of imported audio file
+      function getAudioDuration(blob) {
+        return new Promise((resolve) => {
+          const audio = document.createElement('audio');
+          const url = URL.createObjectURL(blob);
+          audio.preload = 'metadata';
+          audio.src = url;
+          audio.onloadedmetadata = () => {
+            const d = Number.isFinite(audio.duration) ? audio.duration : 0;
+            URL.revokeObjectURL(url);
+            resolve(d);
+          };
+          audio.onerror = () => {
+            URL.revokeObjectURL(url);
+            resolve(0);
+          };
+        });
+      }
+
+      async function handleImportFiles(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+        let imported = 0;
+
+        for (const file of files) {
+          const match = file.name.match(/^(\d{1,3})\D/);
+          let targetId = match ? parseInt(match[1], 10) : null;
+          if (!targetId || targetId < 1 || targetId > TOTAL_STUDENTS) {
+            const emptySlot = state.students.find((s) => !state.recordings[s.id]);
+            if (!emptySlot) continue;
+            targetId = emptySlot.id;
+          }
+
+          const student = getStudent(targetId);
+          if (!student.name) {
+            const guess = file.name
+              .replace(/\.[^/.]+$/, '')
+              .replace(/^\d{1,3}[_\-\s]+/, '')
+              .replace(/_AlAnbiya.*$/i, '')
+              .replace(/_/g, ' ')
+              .trim();
+            if (guess) student.name = guess;
+            await saveStudentMeta(student);
+          }
+
+          const durationSec = await getAudioDuration(file);
+          if (state.recordings[targetId] && state.recordings[targetId].url) {
+            URL.revokeObjectURL(state.recordings[targetId].url);
+          }
+          const recObj = {
+            studentId: targetId,
+            blob: file,
+            mimeType: file.type || 'audio/wav',
+            filename: file.name,
+            durationSec,
+            sizeBytes: file.size,
+            recordedAt: new Date().toISOString(),
+            source: 'import'
+          };
+          await idbPut('recordings', recObj);
+          state.recordings[targetId] = {
+            ...recObj,
+            url: URL.createObjectURL(file)
+          };
+          imported++;
+        }
+
+        renderAll();
+        showToast(`${imported} file audio siswa berhasil diimpor ke daftar kelas.`, 'success');
+      }
+
+      function exportCSV() {
+        const rows = [['No Urut', 'Nama Siswa', 'Kelas', 'Status', 'Durasi (dtk)', 'Ukuran File', 'Nama File', 'Nilai', 'Catatan Guru', 'Waktu Setor']];
+        for (const s of state.students) {
+          const rec = state.recordings[s.id];
+          rows.push([
+            padId(s.id),
+            s.name || '',
+            s.className || '',
+            rec ? 'Sudah Setor' : 'Belum Setor',
+            rec ? Math.round(rec.durationSec) : '',
+            rec ? formatSize(rec.sizeBytes) : '',
+            rec ? rec.filename : '',
+            s.score !== '' ? s.score : '',
+            s.note || '',
+            rec ? new Date(rec.recordedAt).toLocaleString('id-ID') : ''
+          ]);
+        }
+        const csv = rows
+          .map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+          .join('\r\n');
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        downloadBlob(blob, 'rekap_setoran_tilawah_450_siswa.csv');
+        showToast('Rekap CSV 450 siswa berhasil diunduh.', 'success');
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        ['record', 'dashboard', 'online'].forEach((t) => {
+          const sec = document.getElementById('tab-' + t);
+          if (sec) sec.classList.toggle('hidden', t !== tabName);
+        });
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const active = btn.dataset.tab === tabName;
+          btn.classList.toggle('border-amber-400', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('font-semibold', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-emerald-200', !active);
+          btn.classList.toggle('font-medium', !active);
+        });
+        if (tabName === 'record') resizeCanvas();
+        if (tabName === 'dashboard') {
+          renderClassFilter();
+          renderStudentList();
+        }
+      }
+
+      function renderStudentSelect() {
+        const sel = document.getElementById('studentSelect');
+        const numInput = document.getElementById('studentNumberInput');
+        const cur = state.selectedStudentId;
+        numInput.value = cur;
+        sel.innerHTML = state.students
+          .map((s) => {
+            const done = !!state.recordings[s.id];
+            const label = `No. ${padId(s.id)}${s.name ? ' — ' + s.name : ''}${done ? ' ✓' : ''}`;
+            return `<option value="${s.id}" ${s.id === cur ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+          })
+          .join('');
+
+        const s = getStudent(cur);
+        document.getElementById('studentNameInput').value = s.name || '';
+        document.getElementById('studentClassInput').value = s.className || '';
+        const rec = state.recordings[s.id];
+        document.getElementById('selectedStudentStatus').innerHTML = rec
+          ? `<span class="text-emerald-700 font-medium">Sudah ada rekaman tersimpan (${formatDuration(rec.durationSec)} · ${formatSize(rec.sizeBytes)}).</span> Menyimpan ulang akan mengganti rekaman lama.`
+          : 'Belum ada rekaman untuk nomor urut ini.';
+      }
+
+      const STANDARD_CLASSES = [7, 8, 9].flatMap((g) => 'ABCDEFGHIJKL'.split('').map((r) => `${g}${r}`));
+
+      function renderClassFilter() {
+        const sel = document.getElementById('classFilterSelect');
+        const customClasses = Array.from(new Set(
+          state.students.map((s) => (s.className || '').trim()).filter((c) => c && !STANDARD_CLASSES.includes(c))
+        )).sort();
+        const prev = state.classFilter;
+        const grouped = [7, 8, 9].map((g) => {
+          const opts = 'ABCDEFGHIJKL'.split('').map((r) => {
+            const c = `${g}${r}`;
+            return `<option value="${c}" ${c === prev ? 'selected' : ''}>${c}</option>`;
+          }).join('');
+          return `<optgroup label="Kelas ${g}">${opts}</optgroup>`;
+        }).join('');
+        const customHtml = customClasses.length
+          ? `<optgroup label="Lainnya">${customClasses.map((c) => `<option value="${escapeHtml(c)}" ${c === prev ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}</optgroup>`
+          : '';
+        sel.innerHTML = `<option value="all">Semua Kelas</option>` + grouped + customHtml;
+        if (prev !== 'all' && !STANDARD_CLASSES.includes(prev) && !customClasses.includes(prev)) {
+          state.classFilter = 'all';
+          sel.value = 'all';
+        }
+      }
+
+      function renderStats() {
+        const doneCount = Object.keys(state.recordings).length;
+        const pendingCount = TOTAL_STUDENTS - doneCount;
+        let totalSec = 0;
+        Object.values(state.recordings).forEach((r) => (totalSec += r.durationSec || 0));
+        const pct = Math.round((doneCount / TOTAL_STUDENTS) * 100);
+
+        document.getElementById('headerCounter').textContent = `${doneCount} / ${TOTAL_STUDENTS} Terkumpul`;
+        document.getElementById('statDone').textContent = String(doneCount);
+        document.getElementById('statPending').textContent = String(pendingCount);
+        document.getElementById('statDuration').textContent = formatDuration(totalSec);
+        document.getElementById('progressText').textContent = `${pct}% (${doneCount}/${TOTAL_STUDENTS})`;
+        document.getElementById('progressBar').style.width = `${pct}%`;
+
+        const badge = document.getElementById('onlineStatusBadge');
+        if (state.gasEndpointUrl) {
+          badge.className = 'text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+          badge.textContent = 'Terhubung ke Google Drive';
+        } else {
+          badge.className = 'text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
+          badge.textContent = 'Mode Penyimpanan Lokal';
+        }
+      }
+
+      function getFilteredStudents() {
+        const q = state.search.trim().toLowerCase();
+        return state.students.filter((s) => {
+          const done = !!state.recordings[s.id];
+          if (state.filter === 'done' && !done) return false;
+          if (state.filter === 'pending' && done) return false;
+          if (state.classFilter !== 'all' && (s.className || '').trim() !== state.classFilter) return false;
+          if (q) {
+            const hay = `${padId(s.id)} ${s.id} ${s.name} ${s.className}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderStudentList() {
+        const listEl = document.getElementById('studentList');
+        const filtered = getFilteredStudents();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (state.page > totalPages) state.page = totalPages;
+        if (state.page < 1) state.page = 1;
+
+        const startIdx = (state.page - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+        // Pagination UI
+        const infoEl = document.getElementById('paginationInfo');
+        infoEl.textContent = filtered.length
+          ? `Menampilkan ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, filtered.length)} dari ${filtered.length} siswa`
+          : '0 siswa ditemukan';
+        document.getElementById('pageNumberLabel').textContent = `Hal ${state.page} / ${totalPages}`;
+        document.getElementById('prevPageBtn').disabled = state.page <= 1;
+        document.getElementById('nextPageBtn').disabled = state.page >= totalPages;
+
+        if (!pageItems.length) {
+          listEl.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Tidak ada siswa yang cocok dengan filter atau pencarian ini.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = pageItems
+          .map((s) => {
+            const rec = state.recordings[s.id];
+            const statusBadge = rec
+              ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Sudah Setor</span>`
+              : `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Belum</span>`;
+            const recTime = rec ? new Date(rec.recordedAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+
+            return `
+              <div class="bg-white rounded-2xl border ${rec ? 'border-emerald-200' : 'border-slate-200'} shadow-sm p-4 space-y-3" data-student-card="${s.id}">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    <span class="w-10 h-9 rounded-xl ${rec ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-700'} text-xs font-bold flex items-center justify-center shrink-0 tabular-nums">
+                      ${padId(s.id)}
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <input type="text" data-action="edit-name" data-id="${s.id}" value="${escapeHtml(s.name)}" placeholder="Ketik nama siswa..." class="w-full text-sm font-semibold text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-emerald-600 focus:outline-none truncate">
+                      <input type="text" data-action="edit-class" data-id="${s.id}" value="${escapeHtml(s.className)}" placeholder="Kelas..." class="w-full text-[11px] text-slate-500 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-emerald-600 focus:outline-none truncate">
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0 space-y-1">
+                    ${statusBadge}
+                    ${rec ? `<p class="text-[10px] text-slate-400 tabular-nums">${recTime}</p>` : ''}
+                  </div>
+                </div>
+
+                ${rec ? `
+                  <div class="space-y-2 bg-emerald-50/50 rounded-xl p-2.5 border border-emerald-100">
+                    <audio controls preload="none" src="${rec.url}" class="w-full h-9"></audio>
+                    <div class="flex items-center justify-between text-[11px] text-emerald-900/80">
+                      <span class="tabular-nums">${formatDuration(rec.durationSec)} · ${formatSize(rec.sizeBytes)}</span>
+                      <div class="flex items-center gap-1.5">
+                        <button type="button" data-action="download-rec" data-id="${s.id}" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-medium">
+                          Unduh
+                        </button>
+                        <button type="button" data-action="delete-rec" data-id="${s.id}" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-red-200 text-red-600 hover:bg-red-50 font-medium">
+                          Hapus
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ` : `
+                  <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2 text-xs text-slate-500">
+                    <span>Belum ada audio</span>
+                    <button type="button" data-action="go-record" data-id="${s.id}" class="text-emerald-700 font-semibold hover:underline">
+                      Rekam sekarang →
+                    </button>
+                  </div>
+                `}
+
+                <div class="grid grid-cols-12 gap-2 pt-0.5">
+                  <input type="number" min="0" max="100" data-action="edit-score" data-id="${s.id}" value="${escapeHtml(s.score)}" placeholder="Nilai" class="col-span-3 h-9 rounded-lg border border-slate-200 px-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 tabular-nums">
+                  <input type="text" data-action="edit-note" data-id="${s.id}" value="${escapeHtml(s.note)}" placeholder="Catatan tajwid/makhraj..." class="col-span-9 h-9 rounded-lg border border-slate-200 px-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderAll() {
+        renderStats();
+        renderStudentSelect();
+        renderClassFilter();
+        if (state.activeTab === 'dashboard') renderStudentList();
+      }
+
+      // Wire events
+      function bindEvents() {
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById('studentNumberInput').addEventListener('change', (e) => {
+          const val = Math.max(1, Math.min(TOTAL_STUDENTS, parseInt(e.target.value, 10) || 1));
+          state.selectedStudentId = val;
+          renderStudentSelect();
+        });
+
+        document.getElementById('studentSelect').addEventListener('change', (e) => {
+          state.selectedStudentId = parseInt(e.target.value, 10);
+          renderStudentSelect();
+        });
+
+        document.getElementById('studentNameInput').addEventListener('input', (e) => {
+          const s = getStudent(state.selectedStudentId);
+          s.name = e.target.value;
+          saveStudentMeta(s);
+          const opt = document.querySelector(`#studentSelect option[value="${s.id}"]`);
+          if (opt) {
+            opt.textContent = `No. ${padId(s.id)}${s.name ? ' — ' + s.name : ''}${state.recordings[s.id] ? ' ✓' : ''}`;
+          }
+        });
+
+        document.getElementById('studentClassInput').addEventListener('change', (e) => {
+          const s = getStudent(state.selectedStudentId);
+          s.className = e.target.value;
+          saveStudentMeta(s);
+        });
+
+        // Arabic text controls
+        document.getElementById('toggleLatinBtn').addEventListener('click', () => {
+          state.showLatin = !state.showLatin;
+          document.querySelectorAll('.latin-arti').forEach((el) => {
+            el.classList.toggle('hidden', !state.showLatin);
+          });
+          document.getElementById('toggleLatinBtn').textContent = state.showLatin
+            ? 'Sembunyikan Latin & Arti'
+            : 'Tampilkan Latin & Arti';
+        });
+
+        document.getElementById('fontIncBtn').addEventListener('click', () => {
+          state.arabicFontSize = Math.min(44, state.arabicFontSize + 3);
+          document.querySelectorAll('[data-arabic-block]').forEach((el) => {
+            el.style.fontSize = state.arabicFontSize + 'px';
+          });
+        });
+
+        document.getElementById('fontDecBtn').addEventListener('click', () => {
+          state.arabicFontSize = Math.max(20, state.arabicFontSize - 3);
+          document.querySelectorAll('[data-arabic-block]').forEach((el) => {
+            el.style.fontSize = state.arabicFontSize + 'px';
+          });
+        });
+
+        // Sample rate selector
+        document.getElementById('sampleRateSelect').addEventListener('change', (e) => {
+          state.targetSampleRate = parseInt(e.target.value, 10) || 24000;
+          if (!state.audio.isRecording) {
+            document.getElementById('recMetaLabel').textContent =
+              `${Math.round(state.targetSampleRate / 1000)} kHz · Mono PCM · 0 KB`;
+          }
+          safeSetLS('targetSampleRate', String(state.targetSampleRate));
+        });
+
+        // Noise mode toggle
+        const rawBtn = document.getElementById('modeRawBtn');
+        const cleanBtn = document.getElementById('modeCleanBtn');
+        function setNoiseMode(mode) {
+          state.noiseMode = mode;
+          const isRaw = mode === 'raw';
+          rawBtn.className = isRaw
+            ? 'px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white text-emerald-800 shadow-sm transition'
+            : 'px-2.5 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition';
+          cleanBtn.className = !isRaw
+            ? 'px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white text-emerald-800 shadow-sm transition'
+            : 'px-2.5 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition';
+          showToast(isRaw ? 'Mode Suara Asli (Murni) aktif.' : 'Mode Redam Bising aktif.', 'info');
+        }
+        rawBtn.addEventListener('click', () => setNoiseMode('raw'));
+        cleanBtn.addEventListener('click', () => setNoiseMode('clean'));
+
+        // Recorder buttons
+        document.getElementById('startRecBtn').addEventListener('click', startRecording);
+        document.getElementById('pauseRecBtn').addEventListener('click', togglePauseRecording);
+        document.getElementById('stopRecBtn').addEventListener('click', stopRecording);
+
+        document.getElementById('saveLocalBtn').addEventListener('click', savePendingToLocal);
+        document.getElementById('downloadWavBtn').addEventListener('click', () => {
+          if (!state.pendingRec) return;
+          const s = getStudent(state.selectedStudentId);
+          const name = document.getElementById('studentNameInput').value.trim() || s.name || `Siswa ${padId(s.id)}`;
+          downloadBlob(state.pendingRec.blob, makeFilename(s.id, name, 'wav'));
+        });
+        document.getElementById('sendOnlineBtn').addEventListener('click', sendPendingOnline);
+        document.getElementById('discardRecBtn').addEventListener('click', () => {
+          if (state.pendingRec && state.pendingRec.url) URL.revokeObjectURL(state.pendingRec.url);
+          state.pendingRec = null;
+          document.getElementById('previewPanel').classList.add('hidden');
+          document.getElementById('timerDisplay').textContent = '00:00';
+          document.getElementById('recStateLabel').innerHTML =
+            '<span class="w-2 h-2 rounded-full bg-slate-500"></span> Siap merekam';
+        });
+
+        // Dashboard controls
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          state.search = e.target.value;
+          state.page = 1;
+          renderStudentList();
+        });
+
+        document.getElementById('classFilterSelect').addEventListener('change', (e) => {
+          state.classFilter = e.target.value;
+          state.page = 1;
+          renderStudentList();
+        });
+
+        document.querySelectorAll('.filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.filter = btn.dataset.filter;
+            state.page = 1;
+            document.querySelectorAll('.filter-btn').forEach((b) => {
+              const active = b.dataset.filter === state.filter;
+              b.className = active
+                ? 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-800 shadow-sm'
+                : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900';
+            });
+            renderStudentList();
+          });
+        });
+
+        // Pagination buttons
+        document.getElementById('prevPageBtn').addEventListener('click', () => {
+          if (state.page > 1) {
+            state.page--;
+            renderStudentList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+        document.getElementById('nextPageBtn').addEventListener('click', () => {
+          const totalPages = Math.max(1, Math.ceil(getFilteredStudents().length / PAGE_SIZE));
+          if (state.page < totalPages) {
+            state.page++;
+            renderStudentList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+
+        document.getElementById('importAudioInput').addEventListener('change', (e) => {
+          handleImportFiles(e.target.files);
+          e.target.value = '';
+        });
+
+        document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
+
+        // Delegated actions on student cards
+        const studentList = document.getElementById('studentList');
+        studentList.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const id = parseInt(btn.dataset.id, 10);
+          const action = btn.dataset.action;
+
+          if (action === 'go-record') {
+            state.selectedStudentId = id;
+            renderStudentSelect();
+            switchTab('record');
+          } else if (action === 'download-rec') {
+            const rec = state.recordings[id];
+            if (rec) downloadBlob(rec.blob, rec.filename);
+          } else if (action === 'delete-rec') {
+            const s = getStudent(id);
+            openConfirm(
+              'Hapus Rekaman Siswa?',
+              `Rekaman untuk No. ${padId(id)}${s.name ? ' (' + s.name + ')' : ''} akan dihapus dari aplikasi ini.`,
+              async () => {
+                if (state.recordings[id] && state.recordings[id].url) {
+                  URL.revokeObjectURL(state.recordings[id].url);
+                }
+                delete state.recordings[id];
+                await idbDelete('recordings', id);
+                renderAll();
+                showToast('Rekaman dihapus.', 'info');
+              }
+            );
+          }
+        });
+
+        studentList.addEventListener('change', (e) => {
+          const el = e.target;
+          const action = el.dataset.action;
+          const id = parseInt(el.dataset.id, 10);
+          if (!action || !id) return;
+          const s = getStudent(id);
+          if (action === 'edit-name') s.name = el.value.trim();
+          if (action === 'edit-class') {
+            s.className = el.value.trim();
+            renderClassFilter();
+          }
+          if (action === 'edit-score') s.score = el.value.trim();
+          if (action === 'edit-note') s.note = el.value.trim();
+          saveStudentMeta(s);
+          renderStudentSelect();
+        });
+
+        // Bulk names modal
+        const bulkModal = document.getElementById('bulkNamesModal');
+        document.getElementById('openBulkNamesBtn').addEventListener('click', () => {
+          const lines = state.students.map((s) => s.name || '').join('\n').trimEnd();
+          document.getElementById('bulkNamesTextarea').value = lines;
+          bulkModal.classList.remove('hidden');
+        });
+        document.getElementById('closeBulkNamesBtn').addEventListener('click', () => bulkModal.classList.add('hidden'));
+        document.getElementById('cancelBulkNamesBtn').addEventListener('click', () => bulkModal.classList.add('hidden'));
+        document.getElementById('applyBulkNamesBtn').addEventListener('click', async () => {
+          const lines = document.getElementById('bulkNamesTextarea').value.split('\n');
+          const toSave = [];
+          const now = new Date().toISOString();
+          for (let i = 0; i < TOTAL_STUDENTS; i++) {
+            if (lines[i] !== undefined) {
+              state.students[i].name = lines[i].trim();
+              state.students[i].updatedAt = now;
+              toSave.push({ ...state.students[i] });
+            }
+          }
+          await idbPutMany('students', toSave);
+          bulkModal.classList.add('hidden');
+          renderAll();
+          showToast('Daftar nama siswa berhasil diperbarui!', 'success');
+        });
+
+        // Confirm modal
+        document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+        document.getElementById('confirmOkBtn').addEventListener('click', async () => {
+          const fn = state.confirmCallback;
+          closeConfirm();
+          if (typeof fn === 'function') await fn();
+        });
+
+        // Online tab
+        document.getElementById('saveGasUrlBtn').addEventListener('click', () => {
+          const val = document.getElementById('gasUrlInput').value.trim();
+          state.gasEndpointUrl = val;
+          safeSetLS('gasEndpointUrl', val);
+          idbPut('settings', { key: 'gasEndpointUrl', value: val });
+          renderStats();
+          showToast(val ? 'URL Google Apps Script tersimpan!' : 'URL dihapus, kembali ke mode lokal.', 'success');
+        });
+
+        document.getElementById('copyGasCodeBtn').addEventListener('click', () => {
+          const text = document.getElementById('gasCodeBlock').textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              () => showToast('Kode Apps Script disalin!', 'success'),
+              () => fallbackCopy(text)
+            );
+          } else {
+            fallbackCopy(text);
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          resizeCanvas();
+          if (!state.audio.isRecording) drawIdleWave();
+        });
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Kode Apps Script disalin!', 'success');
+        } catch (e) {
+          showToast('Gagal menyalin otomatis. Silakan blok & salin manual.', 'error');
+        }
+        ta.remove();
+      }
+
+      // Boot
+      async function init() {
+        state.db = await openDB();
+        const savedStudents = await idbGetAll('students');
+        for (const s of savedStudents) {
+          const idx = state.students.findIndex((x) => x.id === s.id);
+          if (idx >= 0) state.students[idx] = { ...state.students[idx], ...s };
+        }
+        const savedRecs = await idbGetAll('recordings');
+        for (const r of savedRecs) {
+          if (r && r.blob) {
+            state.recordings[r.studentId] = {
+              ...r,
+              url: URL.createObjectURL(r.blob)
+            };
+          }
+        }
+        const savedUrl = safeGetLS('gasEndpointUrl', '');
+        if (savedUrl) {
+          state.gasEndpointUrl = savedUrl;
+          document.getElementById('gasUrlInput').value = savedUrl;
+        }
+        const savedRate = parseInt(safeGetLS('targetSampleRate', '24000'), 10);
+        if (savedRate === 24000 || savedRate === 48000) {
+          state.targetSampleRate = savedRate;
+          document.getElementById('sampleRateSelect').value = String(savedRate);
+          document.getElementById('recMetaLabel').textContent =
+            `${Math.round(savedRate / 1000)} kHz · Mono PCM · 0 KB`;
+        }
+
+        bindEvents();
+        resizeCanvas();
+        drawIdleWave();
+        renderAll();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
